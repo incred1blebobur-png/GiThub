@@ -1,0 +1,306 @@
+:root {
+  --lego-red: #e3000b;
+  --lego-yellow: #ffd500;
+  --lego-blue: #006cb7;
+  --lego-green: #00852b;
+  --lego-dark: #1b1b1f;
+  --lego-light: #f8f9fb;
+  --lego-border: #1b1b1f;
+  --shadow: 0 6px 0 var(--lego-border);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: var(--lego-light);
+  color: var(--lego-dark);
+  line-height: 1.5;
+}
+
+/* Шапка */
+header {
+  background-color: var(--lego-yellow);
+  border-bottom: 4px solid var(--lego-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  background: var(--lego-red);
+  color: #fff;
+  font-weight: 900;
+  font-size: 1.35rem;
+  letter-spacing: 1.5px;
+  padding: 8px 16px;
+  border: 3px solid var(--lego-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 0 var(--lego-border);
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--lego-dark);
+  font-weight: 700;
+  font-size: 0.98rem;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+nav a:hover {
+  color: var(--lego-red);
+  transform: translateY(-2px);
+}
+
+/* Главный баннер */
+.hero {
+  background:
+    radial-gradient(circle at 12px 12px, rgba(255, 255, 255, 0.22) 5px, transparent 6px),
+    linear-gradient(135deg, var(--lego-blue) 0%, #004c82 100%);
+  background-size: 32px 32px, 100% 100%;
+  color: #fff;
+  border-bottom: 4px solid var(--lego-border);
+  padding: 72px 20px;
+  text-align: center;
+}
+
+.hero-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--lego-yellow);
+  color: var(--lego-dark);
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 6px 14px;
+  border: 3px solid var(--lego-border);
+  border-radius: 999px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 0 var(--lego-border);
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 18px;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: #eef6ff;
+  margin-bottom: 28px;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 800;
+  padding: 13px 26px;
+  border-radius: 10px;
+  border: 3px solid var(--lego-border);
+  box-shadow: var(--shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+}
+
+.btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--lego-border);
+}
+
+.btn-yellow {
+  background: var(--lego-yellow);
+  color: var(--lego-dark);
+}
+
+.btn-red {
+  background: var(--lego-red);
+  color: #fff;
+}
+
+/* Секции */
+section {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 64px 20px;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  color: #525560;
+  margin-bottom: 36px;
+}
+
+/* Карточки серий */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.brick-card {
+  background: #fff;
+  border: 3px solid var(--lego-border);
+  border-radius: 14px;
+  padding: 26px 22px 22px;
+  box-shadow: var(--shadow);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s ease;
+}
+
+.brick-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Декоративные «штырьки» сверху карточки */
+.brick-card::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 24px;
+  width: 24px;
+  height: 10px;
+  background: inherit;
+  border: 3px solid var(--lego-border);
+  border-bottom: none;
+  border-radius: 5px 5px 0 0;
+  box-shadow: 36px 0 0 #fff;
+}
+
+.card-top-bar {
+  height: 10px;
+  border-radius: 6px;
+  border: 2px solid var(--lego-border);
+  margin-bottom: 16px;
+}
+
+.bar-red {
+  background: var(--lego-red);
+}
+
+.bar-blue {
+  background: var(--lego-blue);
+}
+
+.bar-green {
+  background: var(--lego-green);
+}
+
+.brick-card h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.brick-card p {
+  color: #4c505c;
+  font-size: 0.96rem;
+  margin-bottom: 18px;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 800;
+  padding-top: 14px;
+  border-top: 2px dashed #d8dce6;
+}
+
+.price {
+  font-size: 1.15rem;
+}
+
+.mini-link {
+  text-decoration: none;
+  color: var(--lego-blue);
+  font-size: 0.92rem;
+}
+
+.mini-link:hover {
+  text-decoration: underline;
+}
+
+/* Блок преимуществ */
+.features {
+  background: #fff;
+  border-top: 4px solid var(--lego-border);
+  border-bottom: 4px solid var(--lego-border);
+}
+
+.feature-box {
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--lego-light);
+  border: 2px solid var(--lego-border);
+}
+
+.feature-num {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--lego-yellow);
+  border: 2px solid var(--lego-border);
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.contact-section {
+  text-align: center;
+}
+
+/* Подвал */
+footer {
+  background: var(--lego-dark);
+  color: #cbd0dc;
+  text-align: center;
+  padding: 32px 20px;
+  font-size: 0.92rem;
+}
+
+footer span {
+  color: var(--lego-yellow);
+  font-weight: 700;
+}
